@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Doc2PDF</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="./favicon.svg" alt="Logo" class="logo" />
+          <h1>Auto Doc2PDF</h1>
+        </div>
+        <nav>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2>Convert Word & PowerPoint to PDF</h2>
+        <p>Drop your <strong>.doc, .docx, .ppt, .pptx, .odt, .odp</strong> files below. We'll convert them to PDF right in your browser—processed by the server.</p>
+      </section>
+
+      <section class="uploader-card">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <div class="dz-inner">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+              <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p><strong>Drag & drop</strong> a file here, or</p>
+            <label class="button">
+              <input id="file-input" type="file" accept=".doc,.docx,.ppt,.pptx,.odt,.odp,.rtf" hidden>
+              Choose a file
+            </label>
+            <p class="muted">Max size is configurable (default 25 MB).</p>
+          </div>
+        </div>
+
+        <div id="progress-wrap" class="progress-wrap hidden">
+          <div class="progress-label">
+            <span id="file-name">Uploading...</span>
+            <span id="progress-text">0%</span>
+          </div>
+          <div class="progress-bar"><div id="progress-bar" class="progress"></div></div>
+        </div>
+
+        <div id="result" class="result hidden">
+          <p id="result-msg"></p>
+          <a id="download-link" class="button" download>Download PDF</a>
+        </div>
+
+        <div id="error" class="error hidden" role="alert"></div>
+      </section>
+
+      <section class="faq">
+        <h3>FAQ</h3>
+        <details>
+          <summary>Is this free?</summary>
+          <p>Yes. You can self-host it anywhere that supports Docker or Python + LibreOffice.</p>
+        </details>
+        <details>
+          <summary>Are my files stored?</summary>
+          <p>No. Files are processed in a temporary folder and deleted after each request.</p>
+        </details>
+        <details>
+          <summary>What file types are supported?</summary>
+          <p>.doc, .docx, .rtf, .odt, .ppt, .pptx, .odp.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Auto Doc2PDF · MIT License</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
